@@ -33,7 +33,11 @@ public class ReportsServlet extends BaseServlet {
         req.setAttribute("daily", daily);
         req.setAttribute("served", served);
         req.setAttribute("floors", floors);
-        req.setAttribute("rates", parkingService().getRates());
+        // EL cannot look up an enum-keyed map with the String key held by TypeCount,
+        // so expose the rates keyed by the enum name as well.
+        Map<String, Object> ratesByName = new LinkedHashMap<>();
+        parkingService().getRates().forEach((type, rate) -> ratesByName.put(type.name(), rate));
+        req.setAttribute("ratesByName", ratesByName);
 
         Map<String, Object> chart = new LinkedHashMap<>();
         List<String> days = new ArrayList<>();

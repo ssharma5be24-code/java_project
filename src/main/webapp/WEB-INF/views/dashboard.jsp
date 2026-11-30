@@ -28,7 +28,7 @@
     <div class="col-6 col-xl-3"><div class="card-x kpi">
         <div class="kpi-icon tone-amber"><i class="bi bi-speedometer2"></i></div>
         <div><div class="kpi-label">Occupancy</div><div class="kpi-value" id="kpiOccupancy"><fmt:formatNumber value="${stats.occupancyPercent}" maxFractionDigits="1" />%</div>
-            <div class="progress mt-1" style="height:6px;width:120px" role="progressbar" aria-label="Occupancy">
+            <div class="progress mt-1" style="height:6px;width:120px;max-width:100%" role="progressbar" aria-label="Occupancy">
                 <div class="progress-bar bg-warning" style="width:${stats.occupancyPercent}%"></div></div></div>
     </div></div>
     <div class="col-6 col-xl-3"><div class="card-x kpi">
@@ -81,7 +81,7 @@
                     <tbody>
                     <c:forEach var="r" items="${recent}">
                         <tr>
-                            <td><a class="mono" href="${ctx}/${r.active ? 'ticket' : 'receipt'}?id=${r.ticketId}"><c:out value="${r.ticketCode}" /></a></td>
+                            <td class="text-nowrap"><a class="mono" href="${ctx}/${r.active ? 'ticket' : 'receipt'}?id=${r.ticketId}"><c:out value="${r.ticketCode}" /></a></td>
                             <td><span class="reg-plate"><c:out value="${r.registrationNumber}" /></span></td>
                             <td><i class="bi ${r.vehicleType.icon} me-1"></i><c:out value="${r.vehicleType.label}" /></td>
                             <td><c:out value="${r.slotCode}" /></td>

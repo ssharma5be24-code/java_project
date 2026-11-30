@@ -30,17 +30,17 @@
                     </c:forEach>
                 </select>
             </div>
-            <div class="col-6 col-md-3 col-xl-1">
+            <div class="col-6 col-md-3 col-xl-2">
                 <label class="form-label" for="f-from">From</label>
                 <input type="date" class="form-control" id="f-from" name="from" value="${filter.fromDate}">
             </div>
-            <div class="col-6 col-md-3 col-xl-1">
+            <div class="col-6 col-md-3 col-xl-2">
                 <label class="form-label" for="f-to">To</label>
                 <input type="date" class="form-control" id="f-to" name="to" value="${filter.toDate}">
             </div>
-            <div class="col-12 col-md-6 col-xl-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-funnel me-1"></i>Apply</button>
-                <a class="btn btn-light flex-fill" href="${ctx}/records">Reset</a>
+            <div class="col-12 d-flex gap-2 justify-content-end">
+                <button type="submit" class="btn btn-primary px-4"><i class="bi bi-funnel me-1"></i>Apply</button>
+                <a class="btn btn-light px-4" href="${ctx}/records">Reset</a>
             </div>
         </form>
     </div>
@@ -80,10 +80,10 @@
                     <tbody>
                     <c:forEach var="r" items="${result.items}">
                         <tr>
-                            <td><a class="mono" href="${ctx}/${r.active ? 'ticket' : 'receipt'}?id=${r.ticketId}"><c:out value="${r.ticketCode}" /></a></td>
+                            <td class="text-nowrap"><a class="mono" href="${ctx}/${r.active ? 'ticket' : 'receipt'}?id=${r.ticketId}"><c:out value="${r.ticketCode}" /></a></td>
                             <td><span class="reg-plate"><c:out value="${r.registrationNumber}" /></span></td>
                             <td class="text-nowrap"><i class="bi ${r.vehicleType.icon} me-1"></i><c:out value="${r.vehicleType.label}" /></td>
-                            <td><c:out value="${empty r.customerName ? '—' : r.customerName}" /></td>
+                            <td class="text-nowrap"><c:out value="${empty r.customerName ? '—' : r.customerName}" /></td>
                             <td class="text-nowrap"><c:out value="${r.slotCode}" /> <span class="text-secondary small"><c:out value="${r.floorName}" /></span></td>
                             <td class="text-nowrap"><c:out value="${r.entryTimeText}" /></td>
                             <td class="text-nowrap"><c:out value="${r.exitTimeText}" /></td>

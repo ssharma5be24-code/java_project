@@ -45,7 +45,7 @@
                 <c:forEach var="s" items="${served}">
                     <tr>
                         <td><c:out value="${s.label}" /></td>
-                        <td class="text-end">₹<fmt:formatNumber value="${rates[s.key]}" minFractionDigits="2" /></td>
+                        <td class="text-end">₹<fmt:formatNumber value="${ratesByName[s.key]}" minFractionDigits="2" /></td>
                         <td class="text-end"><c:out value="${s.count}" /></td>
                         <td class="text-end fw-semibold"><c:out value="${s.revenueText}" /></td>
                     </tr>
@@ -55,7 +55,7 @@
                 <tfoot><tr class="fw-bold"><td>Total</td><td></td><td class="text-end"><c:out value="${sumVisits}" /></td><td class="text-end"><c:out value="${summary.totalRevenueText}" /></td></tr></tfoot>
             </table>
         </div>
-        <div class="px-3 pb-3 small text-secondary">Daily figures: <c:forEach var="d" items="${daily}" varStatus="st"><c:out value="${d.label}" /> <c:out value="${d.amountText}" /><c:if test="${!st.last}"> &middot; </c:if></c:forEach></div>
+        <div class="px-3 pb-3 small text-secondary">Daily figures: <c:forEach var="d" items="${daily}" varStatus="st"><c:out value="${d.label}: ${d.amountText}" /><c:if test="${!st.last}"> &middot; </c:if></c:forEach></div>
     </div></div>
 </div>
 
