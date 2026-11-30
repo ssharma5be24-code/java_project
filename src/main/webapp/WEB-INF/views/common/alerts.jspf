@@ -1,0 +1,9 @@
+<%-- One-time flash message (set by a servlet before a redirect), removed after it is shown. --%>
+<c:if test="${not empty sessionScope.flash}">
+    <div class="alert alert-${sessionScope.flash.type} alert-dismissible fade show app-alert" role="alert">
+        <i class="bi ${sessionScope.flash.type == 'success' ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill'} me-2"></i>
+        <c:out value="${sessionScope.flash.message}" />
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <c:remove var="flash" scope="session" />
+</c:if>

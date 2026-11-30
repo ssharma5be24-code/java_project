@@ -1,0 +1,25 @@
+<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-brand">
+        <span class="brand-mark"><i class="bi bi-p-square-fill"></i></span>
+        <div>
+            <div class="brand-name">ParkSmart</div>
+            <div class="brand-tag">Parking Management</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas"
+                data-bs-target="#sidebar" aria-label="Close"></button>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <a class="nav-item ${activeNav == 'dashboard' ? 'active' : ''}" href="${ctx}/dashboard"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+        <a class="nav-item ${activeNav == 'layout' ? 'active' : ''}" href="${ctx}/layout"><i class="bi bi-buildings"></i><span>Parking Layout</span></a>
+        <div class="nav-section">Operations</div>
+        <a class="nav-item ${activeNav == 'entry' ? 'active' : ''}" href="${ctx}/entry"><i class="bi bi-box-arrow-in-right"></i><span>Vehicle Entry</span></a>
+        <a class="nav-item ${activeNav == 'exit' ? 'active' : ''}" href="${ctx}/exit"><i class="bi bi-box-arrow-right"></i><span>Vehicle Exit</span></a>
+        <div class="nav-section">Insights</div>
+        <a class="nav-item ${activeNav == 'records' ? 'active' : ''}" href="${ctx}/records"><i class="bi bi-journal-text"></i><span>Records</span></a>
+        <a class="nav-item ${activeNav == 'reports' ? 'active' : ''}" href="${ctx}/reports"><i class="bi bi-bar-chart-line"></i><span>Reports</span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <i class="bi bi-mortarboard"></i> UCS553 · TIET Patiala
+    </div>
+</aside>

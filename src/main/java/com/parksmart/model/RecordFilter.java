@@ -116,7 +116,7 @@ public class RecordFilter {
         }
     }
 
-    public boolean isEmpty() {
+    public boolean isUnfiltered() {
         return registration == null && ticketId == null && vehicleType == null
                 && status == null && fromDate == null && toDate == null;
     }

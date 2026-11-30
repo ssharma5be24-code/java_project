@@ -115,6 +115,12 @@ public class TicketRecord {
         return Formats.duration(entryTime, referenceTime);
     }
 
+    /** Seconds parked so far (up to exit, or "now" for active tickets) - drives the live counter. */
+    public long getElapsedSeconds() {
+        return entryTime == null || referenceTime == null ? 0
+                : Math.max(0, java.time.Duration.between(entryTime, referenceTime).getSeconds());
+    }
+
     public String getTotalAmountText() {
         return Formats.inr(totalAmount);
     }

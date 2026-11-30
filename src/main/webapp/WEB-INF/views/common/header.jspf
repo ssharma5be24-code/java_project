@@ -1,0 +1,32 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${empty pageTitle ? 'ParkSmart' : pageTitle}" /> · ParkSmart</title>
+    <link rel="icon" href="${ctx}/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="${ctx}/assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="${ctx}/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="${ctx}/assets/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+    <%@ include file="sidebar.jspf" %>
+    <div class="app-main">
+        <header class="topbar">
+            <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="topbar-title">
+                <h1 class="page-title"><c:out value="${empty pageTitle ? 'ParkSmart' : pageTitle}" /></h1>
+                <span class="page-subtitle d-none d-md-inline">Smart Multi-Level Parking Management</span>
+            </div>
+            <div class="topbar-clock" aria-live="off">
+                <i class="bi bi-clock"></i>
+                <span id="liveClock">--</span>
+            </div>
+        </header>
+        <main class="content">
+            <%@ include file="alerts.jspf" %>

@@ -1,0 +1,11 @@
+        </main>
+        <footer class="app-footer">
+            ParkSmart · UCS553 Enterprise Web Application · Thapar Institute of Engineering and Technology, Patiala
+        </footer>
+    </div>
+</div>
+<script src="${ctx}/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="${ctx}/assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="${ctx}/assets/js/app.js"></script>
+</body>
+</html>
