@@ -1,0 +1,55 @@
+@startuml architecture
+title ParkSmart - Layered MVC Architecture
+skinparam componentStyle rectangle
+actor Operator
+node "Browser" {
+  [HTML + Bootstrap 5.3 + Chart.js 4 + app.js] as UI
+}
+node "Apache Tomcat 10.1" {
+  [EncodingFilter] as F
+  package "Controller (@WebServlet)" {
+    [DashboardServlet] as C1
+    [LayoutServlet / MaintenanceServlet] as C2
+    [EntryServlet / TicketServlet] as C3
+    [ExitServlet / CheckoutServlet / ReceiptServlet] as C4
+    [RecordsServlet / ReportsServlet] as C5
+  }
+  package "View (JSP + JSTL)" {
+    [WEB-INF/views/*.jsp] as V
+  }
+  package "Service" {
+    [ParkingService] as PS
+    [ReportService] as RS
+    [ParkingAllocationService] as AL
+    [BillingService] as BL
+    [PaymentMethod strategies] as PM
+  }
+  package "Repository (JDBC)" {
+    [VehicleRepository\nParkingSlotRepository\nParkingTicketRepository\nPaymentRepository\nParkingRateRepository\nReportRepository] as R
+  }
+  [TransactionManager] as TM
+  [HikariCP pool] as HK
+  [AppBootstrap (@WebListener)] as BOOT
+}
+database "MySQL 8 (InnoDB)\nparksmart" as DB
+Operator --> UI
+UI --> F : HTTP GET/POST
+F --> C1
+F --> C3
+C1 --> V : forward
+V --> UI : HTML
+C3 --> PS
+C1 --> RS
+PS --> AL
+PS --> BL
+PS --> PM
+PS --> TM
+RS --> TM
+PS --> R
+RS --> R
+TM --> HK
+R --> HK : PreparedStatement
+HK --> DB : JDBC
+BOOT ..> PS : creates
+BOOT ..> HK : creates
+@enduml

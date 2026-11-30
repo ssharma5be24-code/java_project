@@ -1,0 +1,49 @@
+@startuml activity-entry
+title Vehicle Entry & Slot Allocation
+start
+:Operator submits registration, type, name;
+:Normalise + validate input;
+if (valid?) then (no)
+  :InvalidVehicleException\nform re-shown with message;
+  stop
+endif
+:BEGIN TRANSACTION;
+:SELECT vehicle ... FOR UPDATE;
+if (exists?) then (yes)
+  if (same type?) then (no)
+    :InvalidVehicleException;
+    :ROLLBACK;
+    stop
+  endif
+else (no)
+  :INSERT vehicle;
+endif
+if (ACTIVE ticket exists?) then (yes)
+  :DuplicateVehicleException;
+  :ROLLBACK;
+  stop
+endif
+repeat
+  :Load AVAILABLE slots of compatible sizes;
+  if (none?) then (yes)
+    if (no free slot at all?) then (yes)
+      :ParkingFullException;
+    else (no)
+      :NoCompatibleSlotException;
+    endif
+    :ROLLBACK;
+    stop
+  endif
+  :selectBestSlot (size rank, floor, slot number) - O(n);
+  :UPDATE slot SET OCCUPIED\nWHERE id=? AND status='AVAILABLE';
+repeat while (0 rows updated and attempt < 3?) is (retry)
+if (claimed?) then (no)
+  :SlotUnavailableException;
+  :ROLLBACK;
+  stop
+endif
+:INSERT ACTIVE ticket (entry time from Clock);
+:COMMIT;
+:302 redirect to /ticket?id=...;
+stop
+@enduml

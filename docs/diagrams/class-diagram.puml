@@ -1,0 +1,129 @@
+@startuml class-diagram
+title ParkSmart - Class Diagram (core)
+skinparam classAttributeIconSize 0
+abstract class Vehicle {
+  -id : Long
+  -registrationNumber : String
+  -customerName : String
+  -createdAt : LocalDateTime
+  +{abstract} getType() : VehicleType
+  +{abstract} getCompatibleSlotTypes() : List<SlotType>
+  +canParkIn(SlotType) : boolean
+}
+class Bike
+class Car
+class Truck
+Vehicle <|-- Bike
+Vehicle <|-- Car
+Vehicle <|-- Truck
+class VehicleFactory {
+  +{static} create(VehicleType, String, String) : Vehicle
+}
+VehicleFactory ..> Vehicle : creates
+class ParkingFloor {
+  -floorId : int
+  -floorNumber : int
+  -floorName : String
+  -slots : List<ParkingSlot>
+  +addSlot(ParkingSlot)
+  +availableCount() : int
+  +occupiedCount() : int
+  +occupancyPercent() : double
+}
+class ParkingSlot {
+  -slotId : int
+  -slotCode : String
+  -floorNumber : int
+  -slotNumber : int
+  -slotType : SlotType
+  -status : SlotStatus
+  +isAvailable() : boolean
+}
+ParkingFloor "1" *-- "many" ParkingSlot
+class ParkingTicket {
+  -ticketId : long
+  -entryTime : LocalDateTime
+  -exitTime : LocalDateTime
+  -status : TicketStatus
+  -billedHours : Integer
+  -hourlyRate : BigDecimal
+  -totalAmount : BigDecimal
+  +getTicketCode() : String
+}
+ParkingTicket "*" --> "1" Vehicle
+ParkingTicket "*" --> "1" ParkingSlot
+class Payment {
+  -paymentId : Long
+  -ticketId : long
+  -amount : BigDecimal
+  -method : PaymentMethodType
+  -reference : String
+}
+Payment "0..1" --> "1" ParkingTicket
+class BillQuote <<immutable>> {
+  -duration : Duration
+  -billedHours : int
+  -hourlyRate : BigDecimal
+  -amount : BigDecimal
+}
+class ParkingAllocationService {
+  +selectBestSlot(Vehicle, List<ParkingSlot>) : Optional<ParkingSlot>
+}
+class BillingService {
+  +quote(LocalDateTime, LocalDateTime, BigDecimal) : BillQuote
+}
+interface PaymentMethod {
+  +type() : PaymentMethodType
+  +validateAndDescribe(PaymentDetails, BigDecimal) : String
+}
+class CashPayment
+class UpiPayment
+class CardPayment
+PaymentMethod <|.. CashPayment
+PaymentMethod <|.. UpiPayment
+PaymentMethod <|.. CardPayment
+class PaymentMethodFactory {
+  -{static} METHODS : EnumMap<PaymentMethodType, PaymentMethod>
+  +{static} forType(PaymentMethodType) : PaymentMethod
+}
+PaymentMethodFactory o-- PaymentMethod
+class ParkingService {
+  -clock : Clock
+  +parkVehicle(String, String, String) : ParkingTicket
+  +quoteExit(String) : ExitPreview
+  +checkout(long, PaymentMethodType, PaymentDetails) : Payment
+  +setSlotMaintenance(int, boolean) : String
+  +searchRecords(RecordFilter, int, int) : Page<TicketRecord>
+}
+class TransactionManager {
+  +inTransaction(TransactionCallback<R>) : R
+  +withConnection(TransactionCallback<R>) : R
+}
+interface "Repository<T, ID>" as Repository {
+  +findById(Connection, ID) : Optional<T>
+  +findAll(Connection) : List<T>
+}
+Repository <|.. VehicleRepository
+Repository <|.. ParkingSlotRepository
+Repository <|.. ParkingTicketRepository
+Repository <|.. PaymentRepository
+Repository <|.. ParkingRateRepository
+ParkingService --> ParkingAllocationService
+ParkingService --> BillingService
+ParkingService ..> PaymentMethodFactory
+ParkingService --> TransactionManager
+ParkingService --> VehicleRepository
+ParkingService --> ParkingSlotRepository
+ParkingService --> ParkingTicketRepository
+ParkingService --> PaymentRepository
+ParkingService --> ParkingRateRepository
+BillingService ..> BillQuote
+class ParkingException <<checked>>
+ParkingException <|-- ParkingFullException
+ParkingException <|-- NoCompatibleSlotException
+ParkingException <|-- DuplicateVehicleException
+ParkingException <|-- InvalidVehicleException
+ParkingException <|-- InvalidTicketException
+ParkingException <|-- SlotUnavailableException
+ParkingException <|-- PaymentException
+@enduml

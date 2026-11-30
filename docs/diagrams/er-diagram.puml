@@ -1,0 +1,64 @@
+@startuml er-diagram
+title ParkSmart - ER Diagram
+hide circle
+skinparam linetype ortho
+entity parking_floors {
+  * floor_id : INT <<PK>>
+  --
+  * floor_number : TINYINT <<UK>>
+  * floor_name : VARCHAR(50)
+}
+entity parking_slots {
+  * slot_id : INT <<PK>>
+  --
+  * slot_code : VARCHAR(10) <<UK>>
+  * floor_id : INT <<FK>>
+  * slot_number : SMALLINT
+  * slot_type : SMALL|MEDIUM|LARGE
+  * status : AVAILABLE|OCCUPIED|MAINTENANCE
+  UK(floor_id, slot_number)
+}
+entity vehicles {
+  * vehicle_id : BIGINT <<PK>>
+  --
+  * registration_number : VARCHAR(15) <<UK>>
+  * vehicle_type : BIKE|CAR|TRUCK
+  customer_name : VARCHAR(100)
+  * created_at : DATETIME
+}
+entity parking_rates {
+  * rate_id : INT <<PK>>
+  --
+  * vehicle_type : VARCHAR(10) <<UK>>
+  * hourly_rate : DECIMAL(8,2) CHECK > 0
+  updated_at : DATETIME
+}
+entity parking_tickets {
+  * ticket_id : BIGINT <<PK>>
+  --
+  * vehicle_id : BIGINT <<FK>>
+  * slot_id : INT <<FK>>
+  * entry_time : DATETIME
+  exit_time : DATETIME
+  * ticket_status : ACTIVE|COMPLETED
+  billed_hours : INT
+  hourly_rate : DECIMAL(8,2)
+  total_amount : DECIMAL(10,2)
+  active_vehicle_key : generated <<UK>>
+  active_slot_key : generated <<UK>>
+}
+entity payments {
+  * payment_id : BIGINT <<PK>>
+  --
+  * ticket_id : BIGINT <<FK, UK>>
+  * amount : DECIMAL(10,2)
+  * payment_method : CASH|UPI|CARD
+  payment_reference : VARCHAR(50)
+  * payment_time : DATETIME
+  * payment_status : VARCHAR(10)
+}
+parking_floors ||--o{ parking_slots
+parking_slots ||--o{ parking_tickets
+vehicles ||--o{ parking_tickets
+parking_tickets ||--o| payments
+@enduml

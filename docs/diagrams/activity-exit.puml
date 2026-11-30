@@ -1,0 +1,32 @@
+@startuml activity-exit
+title Vehicle Exit, Billing & Payment
+start
+:Operator enters ticket code or registration;
+:Find ACTIVE ticket;
+if (found & ACTIVE?) then (no)
+  :InvalidTicketException\n(not found / already checked out);
+  stop
+endif
+:BillingService.quote(entry, now, rate)\nhours = max(1, ceil(seconds / 3600));
+:Show bill + payment form;
+:Operator chooses Cash / UPI / Card and submits;
+:BEGIN TRANSACTION;
+:SELECT ticket ... FOR UPDATE;
+if (still ACTIVE?) then (no)
+  :InvalidTicketException (duplicate checkout);
+  :ROLLBACK;
+  stop
+endif
+:Recompute bill on server (DB rate, Clock);
+if (PaymentMethod.validateAndDescribe ok?) then (no)
+  :PaymentException\nform re-shown;
+  :ROLLBACK;
+  stop
+endif
+:INSERT payment (UNIQUE ticket_id);
+:UPDATE ticket -> COMPLETED + bill snapshot;
+:UPDATE slot -> AVAILABLE;
+:COMMIT;
+:302 redirect to /receipt?id=...;
+stop
+@enduml
