@@ -1,0 +1,6 @@
+# Integration-test database (tests DROP and recreate all tables in it!)
+# Copy to db-test.properties. Without this file the tests use the values below
+# via env vars PARKSMART_TEST_DB_URL / _USER / _PASSWORD, or skip if unreachable.
+db.url=jdbc:mysql://localhost:3306/parksmart_test?createDatabaseIfNotExist=true&serverTimezone=Asia/Kolkata&useUnicode=true&characterEncoding=UTF-8
+db.user=parksmart
+db.password=CHANGE_ME

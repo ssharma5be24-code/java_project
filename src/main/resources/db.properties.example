@@ -1,0 +1,12 @@
+# ParkSmart database settings.
+# Copy this file to db.properties (same folder) and edit the values.
+# db.properties is git-ignored so passwords are never committed.
+# If db.properties is missing, the env vars PARKSMART_DB_URL / PARKSMART_DB_USER /
+# PARKSMART_DB_PASSWORD are used instead.
+db.url=jdbc:mysql://localhost:3306/parksmart?serverTimezone=Asia/Kolkata&useUnicode=true&characterEncoding=UTF-8
+db.user=parksmart
+db.password=CHANGE_ME
+# Connection pool size (HikariCP)
+db.pool.maxSize=10
+# Time zone of the parking facility (used for entry/exit times)
+app.timezone=Asia/Kolkata

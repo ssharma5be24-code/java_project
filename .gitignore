@@ -1,0 +1,15 @@
+# Build output
+target/
+# IDE files
+*.iml
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+# Local DB credentials (copy db.properties.example)
+src/main/resources/db.properties
+src/test/resources/db-test.properties
+# Local Tomcat used for verification (download your own, see README)
+/tools/
+*.log
